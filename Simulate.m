@@ -7,16 +7,23 @@
 
 
 %weights
-Qa = diag([80,80,5,40,40,1]);
+Qa = diag([400,400,5,40,40,1]);
 Ra = diag([1,1,1]);
 
 Qp = diag([0.2,0.2,0.4,0.5,0.5,0.8]);
-Rp  = diag([50,50,80]);
+Rp  = diag([1,1,1]);
 
-constants = [1,9.81,1,5,5,5]
+constants = [1.369,9.81,0.15,0.023,0.024,0025]
 
-playSpeed = 4
+m = 1.369;
+g = 9.81;
+L = 0.15;
+Ixx = 0.023;
+Iyy = 0.024;
+Izz = 0.005;
 %[m g L Ixx Iyy Izz]
+playSpeed = 4
+
 
 %magical LQR matrix finding function
 Ka=FindAttitudeGainMatrix([0,0,0,0,0,0],[0,0,0],constants,9.81,Qa,Ra)
@@ -24,7 +31,7 @@ Kp=FindPositionGainMatrix([0,0,0,0,0,0],[0,0,0],constants,Qp,Rp)
 
 posTgt = [0,0,0,0,0,0];
 
-initialCondition = [3,3,0,0,0,0,0,0,0,0,0,0];
+initialCondition = [0,0,0,0,0,0,0,pi/5,0,0,0,0];
 
 % Run simulink model, comment out if you want to view a visualization
 % faster, simulink is very slow

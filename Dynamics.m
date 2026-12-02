@@ -2,12 +2,12 @@ function xdot = dynamics(x, T, Alph, Bet, Rcs)
 
 xdot = [0 0 0 0 0 0 0 0 0 0 0 0];
 
-m = 1;
+m = 1.369;
 g = 9.81;
-L = 1;
-Ixx = 5;
-Iyy = 5;
-Izz = 5;
+L = 0.15;
+Ixx = 0.023;
+Iyy = 0.024;
+Izz = 0.005;
 
 pn = x(1);
 pe = x(2);
